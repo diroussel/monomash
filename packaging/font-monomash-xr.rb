@@ -2,7 +2,7 @@
 # Casks/font-monomash-xr.rb. Replace sha256 with the value in the release notes.
 cask "font-monomash-xr" do
   version "1.0.0"
-  sha256 "REPLACE_WITH_SHA256_FROM_RELEASE_NOTES"
+  sha256 "8d33d3379ecc00327c59138804076c5134ac72a82decf4a8ff1cd006def09242"
 
   url "https://github.com/diroussel/monomash/releases/download/v#{version}/MonomashXR-#{version}.zip"
   name "Monomash XR"
