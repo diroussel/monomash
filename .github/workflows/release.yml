@@ -1,27 +1,40 @@
-name: Release
+name: Build
 
+# Every push to main builds the fonts as a check; a v* tag also publishes them.
 on:
   push:
+    branches: [main]
     tags: ["v*"]
 
 permissions:
   contents: write
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       # setup-uv publishes no moving major tag, so pin the full version.
       - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          # One small dependency and no lockfile: nothing worth caching.
+          enable-cache: false
+      - name: Pick version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          else
+            echo "VERSION=0.0.0-dev" >> "$GITHUB_ENV"
+          fi
       - name: Build fonts and zip
-        run: make release VERSION="${GITHUB_REF_NAME#v}"
+        run: make release VERSION="$VERSION"
       - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          zip="dist/MonomashXR-${GITHUB_REF_NAME#v}.zip"
+          zip="dist/MonomashXR-$VERSION.zip"
           sha=$(shasum -a 256 "$zip" | cut -d' ' -f1)
           gh release create "$GITHUB_REF_NAME" "$zip" \
-            --title "Monomash XR ${GITHUB_REF_NAME#v}" \
+            --title "Monomash XR $VERSION" \
             --notes "Homebrew cask sha256: \`$sha\`"

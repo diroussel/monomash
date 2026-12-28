@@ -46,7 +46,8 @@ of upright Radon; `--variant NerdFontMono` uses the single-cell icon variant.
 
 ### Releasing
 
-Push a tag such as `v1.0.0`. The release workflow builds the fonts, attaches
+Every push to `main` builds the fonts as a check. Push a tag such as
+`v1.0.0` to publish: the workflow builds the fonts, attaches
 `MonomashXR-<version>.zip` to a GitHub release and prints the zip's SHA-256
 in the release notes. Copy that hash and the version into the cask
 (`packaging/font-monomash-xr.rb`) in the tap repository.
