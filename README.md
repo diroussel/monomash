@@ -16,7 +16,9 @@ and stylistic sets work as in Monaspace, and the Nerd Fonts icons are included.
 ### Install
 
 ```sh
-brew install --cask diroussel/fonts/font-monomash-xr
+brew tap diroussel/fonts
+brew trust diroussel/fonts   # recent Homebrew asks you to trust third-party taps
+brew install --cask font-monomash-xr
 ```
 
 Or download the zip from the [releases](../../releases) page and install the
