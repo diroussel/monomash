@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Build fonts and zip
+        run: make release VERSION="${GITHUB_REF_NAME#v}"
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip="dist/MonomashXR-${GITHUB_REF_NAME#v}.zip"
+          sha=$(shasum -a 256 "$zip" | cut -d' ' -f1)
+          gh release create "$GITHUB_REF_NAME" "$zip" \
+            --title "Monomash XR ${GITHUB_REF_NAME#v}" \
+            --notes "Homebrew cask sha256: \`$sha\`"
